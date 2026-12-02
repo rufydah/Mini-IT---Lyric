@@ -1,38 +1,38 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session  # Initialize our Flask web application
 app = Flask(__name__)
 app.secret_key = 'lyric_secret_key' #needed for admin login sess
-ADMIN_USERNAME = 'admin'
+ADMIN_USERNAME = 'admin' # Hardcoded admin credentials
 ADMIN_PASSWORD = "password123"
 @app.route('/')
-def home():
+def home():  # Renders and displays our main homepage (index.html)
     return render_template ('user_login.html')
 
 @app.route('/admin/login', methods=['GET', 'POST'])
 def admin_login():
-    error = None
+    error = None   # POST happens when the user clicks 'Submit' on the login form
     if request.method == 'POST':
         username = request.form['username']
-        password = request.form['password']
-        if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
-            session['admin_logged_in'] = True
+        password = request.form['password'] 
+        if username == ADMIN_USERNAME and password == ADMIN_PASSWORD: # Check if entered username and password match our hardcoded admin data
+            session['admin_logged_in'] = True # Save login state in session
             return redirect(url_for('admin_dashboard'))
         else:
             error = 'Invalid admin credentials. Try again.'
             return render_template('login_admin.html', error=error)
-    
+    # GET happens when the page first loads
     return render_template('login_admin.html', error=error)
 
 @app.route('/admin/dashboard')
-def admin_dashboard ():
+def admin_dashboard (): # Only allow access if the admin successfully logged in
     if not session.get ('admin_logged_in'):
         return redirect(url_for('admin_login'))
     return render_template ('admin_dashboard.html')
 @app.route ('/admin/logout')
-def admin_logout ():
+def admin_logout (): # Clear the session data to log the admin out
     session.pop('admin_logged_in', None)
     return redirect(url_for('admin_login'))
 @app.route('/binder')
-def fan_binder():
+def fan_binder(): # Renders the fan binder page
     return render_template('fan_binder.html')
 @app.route("/forgot-password", methods=["GET", "POST"])
 def user_forgot_password():
@@ -50,27 +50,20 @@ def admin_register():
     if request.method == "POST":
         return redirect(url_for("admin_login"))
     return render_template("sign_up.html", role="admin")
-@app.route("/profile", methods=["GET", "POST"])
-def profile():
-    return render_template(
-        "profile.html",
-        username=session.get("username", "user"),
-        birthday=session.get("birthday", " "),
-    )
 if __name__=='__main__':
     app.run(debug=True)
 
 
 @app.route('admin/forgot', methods=['GET','POST'])
 def admin_forgot():
-    global ADMIN_PASSWORD
+    global ADMIN_PASSWORD # Allows us to update the global password variable
     message = None
     error = None
     if request.method == 'POST':
         username = request.form['username']
         recovery_code = request.form ['recovery_code']
         new_password = request.form ['new_password']
-        if username == ADMIN_USERNAME and recovery_code == 'LYRIC2026':
+        if username == ADMIN_USERNAME and recovery_code == 'LYRIC2026': # Verify username and secret recovery code before updating password
             ADMIN_PASSWORD = new_password
             message = 'Password updated successfully! You may now log in.'
         else:
