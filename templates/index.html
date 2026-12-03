@@ -8,7 +8,18 @@
         <h1>Welcome To (리릭)!</h1>
         <p>User & Playlist System</p>
         <br>
-        <a href="/user/register"><button>Register</button></a>
-        <a href="/user/login"><button>Login</button></a>
+        {% with messages = get_flashed_messages() %}
+           {% if messages %}
+              {% for msg in messages %}
+                 <p style="color:red;">{{ msg }}</p>
+              {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% if session.user_id %}
+             <a href="{{ url_for('auth.logout') }}"><button>Logout</button></a>
+        {% else %}
+             <a href="{{ url_for('auth.user_register') }}"><button>Register</button></a>
+        <a href="{{ url_for('auth.user_login') }}"><button>Login</button></a>
+        {% endif %}
     </body>
 </html>
