@@ -7,22 +7,51 @@
 <body>
     <!--Heading for register page-->
     <h2>Create your Lyric account</h2>
-    <!--Form, use POST to send daat to backend-->
-    <form method="POST">
+    <!--Show flsah message from backend-->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+           <p style="color:red">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <!--Form, use POST to send data to backend-->
+    <form method="POST" action="{{ url_for('auth.user_register')}}">
         <!--Label for username input-->
         <label>Username:</label>
         <!--Text input box,name for backend to get data,required = cannot empty-->
         <input type="text" name="username" required><br><br>
+        <!--Email input box-->
+        <label>Email:</label>
+        <input type="email" name="email" required><br><br>
+        <!--type="email": client-side check email format-->
         <!--Label for password input-->
         <label>Password:</label>
         <!--Password box, hide input content-->
-        <input type="password" name="password" required><br><br>
+        <input type="password" name="password" minlength="8" required><br><br>
+        <!--minlength: minimum password length 8-->
+        <!--Confirm password-->
+        <label>Confirm Password:</label>
+        <input type="password" name="confirm_password" required><br><br>
+        <!--Gender selection dropdown-->
+        <label>Gender:</label>
+        <select name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+        </select><br><br>
+        <!--Favourite K-pop group input-->
+        <label>Favourite K-pop Group:</label>
+        <input type="text" name="fav_kpop_group"><br><br>
+        <!--Short biography-->
+        <label>Short Bio:</label>
+        <textarea name="bio" rows="3"></textarea><br><br>
         <!--Submit button, send form data-->
         <button type="submit">Sign Up</button>
     </form>
-    <!--Link jump to login page-->
-    <p>Already have an account? <a href="/user/login">Login here</a></p>
-    <!--Link jump to back to home page-->
-    <p><a href="/">Back to Home</a></p>
+    <!--/user/login, url_for / Remove hard coded link-->
+    <p>Already have an account? <a href="{{ url_for('auth.user_login')}}">Login here</a></p>
+    <!--index home page link-->
+    <p><a href="{{ url_for('auth.index')}}">Back to Home</a></p>
 </body>
 </html>
