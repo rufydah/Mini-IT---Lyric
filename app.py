@@ -21,6 +21,12 @@ init_admin_db()
 def home():  # Renders and displays our main homepage (index.html)
     return render_template ('user_login.html')
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        return redirect(url_for('main_page'))
+    return render_template('user_login.html')
+
 @app.route('/admin/login', methods=['GET', 'POST'])
 def admin_login():
     error = None
@@ -74,6 +80,10 @@ def admin_register():
         return redirect(url_for("admin_login"))
     return render_template("sign_up.html", role="admin")
 
+@app.route("/main")
+def main_page():
+    return render_template("main_page.html")
+
 @app.route('/admin/forgot', methods=['GET', 'POST'])
 def admin_forgot():
     message = None
@@ -99,3 +109,4 @@ def admin_forgot():
 
 if __name__ == '__main__':
     app.run(debug=True)
+
