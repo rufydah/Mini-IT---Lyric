@@ -242,6 +242,97 @@ body.admin-page .form-links a:hover {
     background-color: #d2c4de;
     color: #3d3540;
 }
+
+
+.emty-canvas {
+    width: calc(100%  - 140px);
+    max-width: 1160px;
+    min-height: calc(100vh - 150px);
+    margin: 28px auto;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.6), 0 10px 28px rgba(61, 48, 56, 0.88);
+
+}
+
+.corner-btn {
+    position: fixed;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(61, 48, 56, 0.22);
+    background: rgba(255, 255, 255, 0.88);
+    color: #3d3038;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: dotted;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(61, 48, 56, 0.16);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+
+
+}
+
+.corner-btn:hover {
+    background: #ffffff;
+    transform: translateY(-2px) scale(1.03); 
+    box-shadow: 0 12px 26px rgba(61, 48, 56, 0.22), 0 4px 10px rgba(61, 48, 56, 0.12);
+}
+.corner-btn:active {
+    transform: translateY(0) scale(0.98); 
+    box-shadow: 0 4px 10px rgba(61, 48, 56, 0.14);
+}
+
+.top-left {
+    top: 22px;
+    left: 22px;
+    width: 54px;
+    padding: 0;
+}
+
+top-right {
+    top: 22px;
+    right: 22px;
+
+}
+
+.bottom-right {
+    bottom: 22px;
+    right: 22px;
+    width: 54px;
+    padding: 0;
+}
+
+.gear-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+
+}
+
+@media (max-width: 640px) {
+    .emty-canvas{
+        width: 100%;
+        min-height: calc(100vh - 170px);
+    }
+
+    .corner-btn {
+        height: 46px;
+        min-width: 46px;
+        font-size: 0.8rem;
+    }
+
+    .top-left,
+    .bottom-right {
+        width: 46px;
+
+    }
+}
+
 /*
 .custom-select {
     position: relative;
