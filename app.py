@@ -12,7 +12,7 @@ def init_admin_db():
     username TEXT UNIQUE NOT NULL, 
     password TEXT NOT NULL)
     ''')
-    cursor.execute("INSERT OR IGNORE INTO ADMINS (username, password) VALUES (?, ?)", ('admin', 'password123'))
+    cursor.execute("INSERT OR IGNORE INTO admin (username, password) VALUES (?, ?)", ('admin', 'password123'))
     conn.commit()
     conn.close()
 init_admin_db()
@@ -29,7 +29,7 @@ def admin_login():
     password = request.form['password']
     conn = sqlite3.connect('instance/lyric.db')
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM admins WHERE username = ? AND password = ?", (username, password))
+    cursor.execute("SELECT * FROM admin WHERE username = ? AND password = ?", (username, password))
     admin = cursor.fetchone()
     conn.close
     if admin:
