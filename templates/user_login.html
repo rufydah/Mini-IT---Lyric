@@ -28,7 +28,7 @@
 
                     <div class="form-links"> <!--bos aka container for links-->
                         <a href="/forgot-password">Forgot Password?</a> <!--link that takes u to reset password page-->
-                        <a href="/register">Create Account</a> <!--link that takes you to sign up page-->
+                        <a href="{{ url_for('auth.user_register')}}">Create Account</a> <!--link that takes you to sign up page-->
                         <a href="/admin/login">Admin Page</a>
                     </div>
                 </form>
