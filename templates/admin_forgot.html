@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Forgot Password - Lyric</title>
+    <!-- Links to your shared CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+    <div class="page-wrapperb">
+        <!-- Brand Title styling matching your admin theme -->
+        <h1 class="brand-title">LYRIC</h1>
+        
+        <div class="login-card">
+            <h2 class="card-heading">Reset Admin Password</h2>
+            
+            <!-- Form sends data to your /admin/forgot route in app.py -->
+            <form method="POST" action="/admin/forgot" class="login-form">
+                
+                <div class="input-group">
+                    <input type="text" id="username" name="username" placeholder="Admin Username" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="recovery_code" name="recovery_code" placeholder="Recovery Code" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="new_password" name="new_password" placeholder="New Password" required>
+                </div>
+
+                <button type="submit" class="sign-in-btn">Update Password</button>
+            </form>
+
+            <!-- Success or error message display -->
+            {% if message %}
+                <p style="color: #4CAF50; font-size: 0.9rem; text-align: center; margin-top: 15px;">{{ message }}</p>
+            {% endif %}
+
+            {% if error %}
+                <p style="color: #d9534f; font-size: 0.9rem; text-align: center; margin-top: 15px;">{{ error }}</p>
+            {% endif %}
+
+            <div class="form-links">
+                <a href="/admin/login">Back to Admin Login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
