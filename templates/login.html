@@ -3,23 +3,34 @@
 <head>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
-    <title>Register | Lyric (리릭)</title>
+    <title>Login | Lyric (리릭)</title>
 </head>
 <body>
     <!--Heading for login page-->
     <h2>Login to Lyric</h2>
-    <!--Form, POST sned username & password to check-->
-    <form method="POST">
-        Username: <input type="text" name="username">
+    <!--Show flash message-->
+    {% with messages = get_flashed_messages() %}
+       {% if messages %}
+          {% for msg in messages %}
+             <p style="color:red">{{ msg }}</p>
+          {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <!--Add action to blueprint login route-->
+    <!--Form, POST sned username & password to backend-->
+    <form method="POST" action="{{ url_for('auth.user_login')}}">
+        <!--Use email to login -->
+        Email: <input type="email" name="email" required><br>
+        <!--required:cannnot be empty -->
+        Password: <input type="password" name="password" required>
         <br>
-        Password: <input type="password" name="password">
-        <br>
+        <!--Hide password input -->
         <button type="submit">Sign In</button>
     </form>
-    <!--Jump to register page-->
-    <p>New fan?<a href="/user/register">Register here</a></p>
-    <!--Back to homepage-->
-    <p><a href="/">Back to Home</a></p>
+    <!--Remove hard coded link -->
+    <p>New fan?<a href="{{ url_for('auth.user_register')}}">Register here</a></p>
+    <!--Link to blueprint index -->
+    <p><a href="{{ url_for('auth.index')}}">Back to Home</a></p>
     
 </body>
 </html>

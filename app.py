@@ -1,6 +1,14 @@
-from flask import Flask, render_template, request, redirect, url_for, session  # Initialize our Flask web application
+from flask import Flask, render_template, request, redirect, url_for, session
+from user_auth import auth_bp
+from models import db
 app = Flask(__name__)
 app.secret_key = 'lyric_secret_key' #needed for admin login sess
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///user_db.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db.init_app(app)
+app.register_blueprint(auth_bp, url_prefix="/auth")
+ADMIN_USERNAME = 'admin'
+ADMIN_PASSWORD = "password123"
 
 import sqlite3
 def init_admin_db():
@@ -18,7 +26,7 @@ def init_admin_db():
 init_admin_db()
 
 @app.route('/')
-def home():  # Renders and displays our main homepage (index.html)
+def home():  # Renders and displays our main homepage (user_login.html)
     return render_template ('user_login.html')
 
 @app.route('/admin/login', methods=['GET', 'POST'])
@@ -53,6 +61,9 @@ def admin_logout (): # Clear the session data to log the admin out
 @app.route('/binder')
 def fan_binder(): # Renders the fan binder page
     return render_template('fan_binder.html')
+with app.app_context():
+    db.create_all()
+if __name__=="__main__":
 
 @app.route("/forgot-password", methods=["GET", "POST"])
 def user_forgot_password():
