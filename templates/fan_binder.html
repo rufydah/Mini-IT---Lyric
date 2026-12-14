@@ -1,13 +1,124 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-        <meta charset="UTF-8">
-        <title> My Photocard Binder - Lyric (리릭)</title>
-    </head>
-    <body>
-        <h2>My Photocard Binder</h2>
-        <p>Listen to songs to unlock digital photocards for your collection!</p>
-        <a href="/">Back to Home</a>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fan Binder - Lyric (리릭)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="binder-body">
+
+    <!-- Top Navigation -->
+    <header class="binder-navbar">
+        <div class="brand-title">Lyric (리릭) — Fan Binder</div>
+        <nav class="binder-nav-links">
+            <a href="/">Player</a>
+            <a href="/binder" class="active">Fan Binder</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main Pastel Binder Frame -->
+    <main class="binder-wrapper">
+        <div class="binder-board">
+            <!-- Decorative corner sparkle -->
+            <span class="corner-sparkle">✦</span>
+
+            <!-- Left Arrow Button -->
+            <button type="button" class="nav-arrow left-arrow" id="prevPageBtn" aria-label="Previous Page">
+                ◀
+            </button>
+
+            <!-- 4x2 Photocard Grid -->
+            <div class="photocard-grid" id="photocardGrid">
+                {% if photocards %}
+                    {% for card in photocards %}
+                        <div class="card-slot" data-index="{{ loop.index0 }}">
+                            {% if card.unlocked %}
+                                <div class="pc-card unlocked">
+                                    <img src="{{ url_for('static', filename='images/' + card.image) }}" alt="{{ card.artist_name }}">
+                                </div>
+                            {% else %}
+                                <div class="pc-card locked" title="Stream {{ card.required_streams }} times to unlock ({{ card.user_streams }}/{{ card.required_streams }})">
+                                    <span class="sparkle s1">✦</span>
+                                    <div class="lock-icon">🔒</div>
+                                    <span class="sparkle s2">✦</span>
+                                </div>
+                            {% endif %}
+                            <div class="artist-pill">{{ card.artist_name | default('Artist Name') }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- Default Placeholder Cards (Matches your mockup layout) -->
+                    {% for i in range(1, 17) %}
+                        {% set is_unlocked = (i % 4 == 1 or i % 4 == 2) %}
+                        <div class="card-slot" data-index="{{ loop.index0 }}">
+                            {% if is_unlocked %}
+                                <div class="pc-card unlocked placeholder-unlocked">
+                                    <div class="music-emblem">♪</div>
+                                </div>
+                            {% else %}
+                                <div class="pc-card locked">
+                                    <span class="sparkle s1">✦</span>
+                                    <div class="lock-icon">🔒</div>
+                                    <span class="sparkle s2">✦</span>
+                                </div>
+                            {% endif %}
+                            <div class="artist-pill">Artist Name</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- Right Arrow Button -->
+            <button type="button" class="nav-arrow right-arrow" id="nextPageBtn" aria-label="Next Page">
+                ▶
+            </button>
+        </div>
+
+        <!-- Page Indicator -->
+        <div class="page-indicator" id="pageIndicator">Page 1 / 2</div>
+    </main>
+
+    <!-- Pagination Script (Shows 8 cards per binder spread) -->
+    <script>
+        const slots = Array.from(document.querySelectorAll('.card-slot'));
+        const prevBtn = document.getElementById('prevPageBtn');
+        const nextBtn = document.getElementById('nextPageBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+
+        const cardsPerPage = 8; // 4 columns x 2 rows
+        let currentPage = 0;
+        const totalPages = Math.max(1, Math.ceil(slots.length / cardsPerPage));
+
+        function renderPage() {
+            const start = currentPage * cardsPerPage;
+            const end = start + cardsPerPage;
+
+            slots.forEach((slot, idx) => {
+                slot.style.display = (idx >= start && idx < end) ? 'flex' : 'none';
+            });
+
+            pageIndicator.textContent = `Page ${currentPage + 1} / ${totalPages}`;
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                renderPage();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                renderPage();
+            }
+        });
+
+        renderPage();
+    </script>
+</body>
 </html>
