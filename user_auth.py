@@ -56,7 +56,7 @@ def user_login():
             session["user_id"] = user.id
             session['user_logged_in'] = True #Mark user as logged in
             flash("Login success! You can go to the playlist page.")
-            return redirect(url_for("home"))
+            return redirect(url_for("auth.index"))
         else:
             flash("Wrong email or password")
             return redirect(url_for("auth.user_login"))
@@ -66,7 +66,7 @@ def logout():
     session.pop('user_logged_in', None)
     session.pop('user_id', None)
     flash("Logged out")
-    return redirect(url_for("home"))
+    return redirect(url_for("auth.index"))
 
       
 
