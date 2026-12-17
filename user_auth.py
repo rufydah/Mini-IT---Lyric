@@ -18,6 +18,8 @@ def user_register():
         gender = request.form["gender"]
         fav_group = request.form["fav_kpop_group"]
         bio = request.form["bio"]
+        security_question = request.form["security_question"]
+        security_answer = request.form["security_answer"]
         if pwd != confirm_pwd:
             flash("Password not match!")
             return redirect(url_for("auth.user_register"))
@@ -36,7 +38,9 @@ def user_register():
                         email=email,
                         gender=gender,
                         fav_kpop_group=fav_group,
-                        bio=bio)
+                        bio=bio,
+                        security_question=security_question,
+                        security_answer=security_answer)
         new_user.set_password(pwd)
         db.session.add(new_user) #Add record to database session
         db.session.commit()
@@ -56,11 +60,62 @@ def user_login():
             session["user_id"] = user.id
             session['user_logged_in'] = True #Mark user as logged in
             flash("Login success! You can go to the playlist page.")
-            return redirect(url_for("auth.index"))
+            return redirect(url_for("profile.my_profile"))
         else:
             flash("Wrong email or password")
             return redirect(url_for("auth.user_login"))
     return render_template('login.html') #Get request:show login html page
+
+@auth_bp.route("/forgot-password", methods=["GET", "POST"])
+def user_forgot_password():
+    role = "user"
+    #if this user alr passed the security check,show new password form
+    reset_user_id = session.get("reset_user_id")
+    verified_user = None
+    if reset_user_id:
+        verified_user = User.query.get(reset_user_id)
+        if not verified_user:
+            session.pop("reset_user_id", None)
+            reset_user_id = None
+    if request.method == "POST":
+        #save he new password
+        if reset_user_id:
+            new_password = request.form.get("new_password")
+            confirm_password = request.form.get("confirm_password")
+            if not new_password or not confirm_password:
+                flash("Please fill in both password fields.")
+                return render_template("forgot_password.html", role=role, verified_user=verified_user)
+            if new_password != confirm_password:
+                flash("Passwords do not match.")
+                return render_template("forgot_password.html", role=role, verified_user=verified_user)
+            verified_user.set_password(new_password)
+            db.session.commit()
+            #do not log them in automatically, send them back to login
+            session.pop("reset_user_id", None)
+            flash("Password reset successful! Please log in with your new password.")
+            return redirect(url_for("auth.user_login"))
+        #check username + security question + answer
+        username_input = request.form.get("username")
+        question_input = request.form.get("security_question")
+        ans_input = request.form.get("answer")
+        user = User.query.filter_by(username=username_input).first()
+        if not user:
+            flash("Username not found!")
+            return render_template("forgot_password.html", role=role)
+        #compare the chosen question too, not only the answer
+        if question_input != user.security_question:
+            flash("Incorrect security question, please try again.")
+            return render_template("forgot_password.html", role=role)
+        if user.security_answer.strip().lower() != ans_input.strip().lower():
+            flash("Incorrect security answer. Please try again.")
+            return render_template("forgot_password.html", role=role)
+       #remember this user only for resetting password
+        session["reset_user_id"] = user.id
+        verified_user = user
+        flash("Security answer correct! You may now reset your password.")
+        return render_template("forgot_password.html", role=role, verified_user=verified_user)
+    return render_template("forgot_password.html", role=role, verified_user=verified_user)
+            
 @auth_bp.route('/logout')
 def logout():
     session.pop('user_logged_in', None)
