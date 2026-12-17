@@ -1,12 +1,16 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from user_auth import auth_bp
+from profile import profile_bp
 from models import db
+from recommendation import recommendation_bp
 app = Flask(__name__)
 app.secret_key = 'lyric_secret_key' #needed for admin login sess
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///user_db.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 app.register_blueprint(auth_bp, url_prefix="/auth")
+app.register_blueprint(profile_bp)
+app.register_blueprint(recommendation_bp)
 ADMIN_USERNAME = 'admin'
 ADMIN_PASSWORD = "password123"
 
