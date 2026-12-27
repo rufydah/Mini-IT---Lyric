@@ -1,0 +1,47 @@
+<!--Rufys page-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Player - Lyric (리릭)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="binder-body">
+    <header class="binder-navbar">
+        <div class="brand-title">Lyric (리릭) — Stream & Unlock Demo</div>
+        <nav class="binder-nav-links">
+            <a href="/">Home</a>
+            <a href="/binder">Fan Binder</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="binder-wrapper">
+        <div class="binder-board" style="flex-direction: column; gap: 18px;">
+            <h2>Track Streaming</h2>
+            <p>Stream tracks to build up your play count and unlock cards in your Fan Binder.</p>
+
+            {% if tracks %}
+                {% for track in tracks %}
+                    <div style="width: 100%; max-width: 520px; background: #efe4fb; border: 1.5px solid #bfa8de; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>{{ track.title }}</strong><br>
+                            <small>{{ track.artist }} — Plays: {{ track.plays | default(0) }}</small>
+                        </div>
+                        <form method="POST" action="/stream/{{ track.id }}">
+                            <button type="submit"
+                                    style="background-color: #7c6796; color: white; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                                +1 Stream
+                            </button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No tracks loaded yet—connect your tracks list in `app.py` to test `+1 Stream` actions.</p>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>
