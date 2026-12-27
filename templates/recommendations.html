@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bias Playlist Recommendation</title>
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <p class="flash-messages">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <h1>Bias Playlist Recommendation</h1>
+    <p>
+        Favourite group: <strong>{{ user.fav_kpop_group }}</strong>
+        {% if user.bias %}
+            <br>Bias: <strong>{{ user.bias }}</strong>
+        {% endif %}
+    </p>
+    {% if recommended_tracks %}        
+        <h2>Recommended songs for you</h2>      
+        {% for track in recommended_tracks %}
+            <div class="track-item">
+                <p>{{ track.title }}</p>
+                <form method="POST" action="{{ url_for('recommendation.add_recommended_track')}}">
+                    <input type="hidden" name="track_id" value="{{ track.id}}">
+                    <select name="playlist_id" required>
+                        <option value="">Choose a playlist</option>
+                        {% for playlist in my_playlist %}
+                            <option value="{{ playlist.id }}">{{ playlist.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Add to Playlist</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>
+            No recommended song found for {{ user.fav_group }} yet.
+            The K-pop track catalogue may still be in progress.
+        </p>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('profile.my_profile') }}">Back to Profile</a>
+
+</body>
+</html>

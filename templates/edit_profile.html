@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profile | Lyric</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <h1>Edit Profile</h1>
+    <form method="POST">
+        <p>
+            <label>Favourite K-pop Group</label>
+            <input type="text" name="fav_kpop_group" value="{{ current_user.fav_kpop_group or '' }}">
+        </p>
+        <p>
+            <label>Bias</label>
+            <input type="text" name="bias" value="{{ current_user.bias or '' }}">
+        </p>
+        <p>
+            <label>Bio</label>
+            <textarea name="bio">{{ current_user.bio or '' }}</textarea>
+        </p>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>
