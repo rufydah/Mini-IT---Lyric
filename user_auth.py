@@ -77,24 +77,24 @@ def user_forgot_password():
         if not verified_user:
             session.pop("reset_user_id", None)
             reset_user_id = None
-    if request.method == "POST":
-        #save he new password
-        if reset_user_id:
-            new_password = request.form.get("new_password")
-            confirm_password = request.form.get("confirm_password")
-            if not new_password or not confirm_password:
-                flash("Please fill in both password fields.")
-                return render_template("forgot_password.html", role=role, verified_user=verified_user)
-            if new_password != confirm_password:
-                flash("Passwords do not match.")
-                return render_template("forgot_password.html", role=role, verified_user=verified_user)
-            verified_user.set_password(new_password)
-            db.session.commit()
-            #do not log them in automatically, send them back to login
-            session.pop("reset_user_id", None)
-            flash("Password reset successful! Please log in with your new password.")
-            return redirect(url_for("auth.user_login"))
+    #reset password
+    if request.method == "POST" and reset_user_id:
+        new_password = request.form.get("new_password")
+        confirm_password = request.form.get("confirm_password")
+        if not new_password or not confirm_password:
+            flash("Please fill in both password fields.")
+            return render_template("forgot_password.html", role=role, verified_user=verified_user)
+        if new_password != confirm_password:
+            flash("Passwords do not match.")
+            return render_template("forgot_password.html", role=role, verified_user=verified_user)
+        verified_user.set_password(new_password)
+        db.session.commit()
+        #do not log them in automatically, send them back to login
+        session.pop("reset_user_id", None)
+        flash("Password reset successful! Please log in with your new password.")
+        return redirect(url_for("auth.user_login"))
         #check username + security question + answer
+    if request.method == "POST":
         username_input = request.form.get("username")
         question_input = request.form.get("security_question")
         ans_input = request.form.get("answer")
@@ -109,12 +109,14 @@ def user_forgot_password():
         if user.security_answer.strip().lower() != ans_input.strip().lower():
             flash("Incorrect security answer. Please try again.")
             return render_template("forgot_password.html", role=role)
-       #remember this user only for resetting password
+        #remember this user only for resetting password
         session["reset_user_id"] = user.id
         verified_user = user
         flash("Security answer correct! You may now reset your password.")
         return render_template("forgot_password.html", role=role, verified_user=verified_user)
-    return render_template("forgot_password.html", role=role, verified_user=verified_user)
+    #normal GET
+    return render_template("forgot_password.html", role=role)
+       
             
 @auth_bp.route('/logout')
 def logout():
