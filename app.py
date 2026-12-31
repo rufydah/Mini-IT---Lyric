@@ -69,8 +69,8 @@ def fan_binder(): # Renders the fan binder page
     return render_template('fan_binder.html')
 with app.app_context():
     db.create_all()
-if __name__=="__main__":
-    app.run(debug=True)
+#if __name__=="__main__":
+   # app.run(debug=True) 
 
 @app.route("/forgot-password", methods=["GET", "POST"])
 def user_forgot_password():
