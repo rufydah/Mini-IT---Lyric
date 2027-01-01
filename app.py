@@ -1,37 +1,78 @@
+import os
+import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from user_auth import auth_bp
 from profile import profile_bp
 from models import db, User
 from recommendation import recommendation_bp
+
 app = Flask(__name__)
-app.secret_key = 'lyric_secret_key' #needed for admin login sess
+app.secret_key = 'lyric_secret_key'  # needed for admin login session
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///user_db.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+os.makedirs(app.instance_path, exist_ok=True)
 db.init_app(app)
+
 app.register_blueprint(auth_bp, url_prefix="/auth")
 app.register_blueprint(profile_bp)
 app.register_blueprint(recommendation_bp)
+
 ADMIN_USERNAME = 'admin'
 ADMIN_PASSWORD = "password123"
 
-import sqlite3
+SAMPLE_PHOTOCARDS = [
+    {
+        "id": 1,
+        "artist_name": "NewJeans",
+        "title": "Super Shy PC",
+        "image": "sample1.jpg",
+        "required_streams": 3,
+        "user_streams": 3,
+        "unlocked": True,
+    },
+    {
+        "id": 2,
+        "artist_name": "LE SSERAFIM",
+        "title": "Smart PC",
+        "image": "sample2.jpg",
+        "required_streams": 5,
+        "user_streams": 2,
+        "unlocked": False,
+    },
+]
+
+SAMPLE_TRACKS = [
+    {"id": 1, "title": "Super Shy", "artist": "NewJeans", "streams": 3},
+    {"id": 2, "title": "Smart", "artist": "LE SSERAFIM", "streams": 2},
+]
+
+
 def init_admin_db():
     conn = sqlite3.connect('instance/lyric.db')
     cursor = conn.cursor()
     cursor.execute('''
-    CREATE TABLE IF NOT EXISTS admins (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT UNIQUE NOT NULL, 
-    password TEXT NOT NULL)
+        CREATE TABLE IF NOT EXISTS admins (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
+        )
     ''')
-    cursor.execute("INSERT OR IGNORE INTO admins (username, password) VALUES (?, ?)", ('admin', 'password123'))
+    cursor.execute(
+        "INSERT OR IGNORE INTO admins (username, password) VALUES (?, ?)",
+        ('admin', 'password123'),
+    )
     conn.commit()
     conn.close()
+
+
 init_admin_db()
+
 
 @app.route('/')
 def home():  # Renders and displays our main homepage (user_login.html)
-    return render_template ('user_login.html')
+    return render_template('user_login.html')
+
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -48,6 +89,7 @@ def login():
             return redirect(url_for('login'))
     return render_template('user_login.html')
 
+
 @app.route('/admin/login', methods=['GET', 'POST'])
 def admin_login():
     error = None
@@ -56,42 +98,74 @@ def admin_login():
         password = request.form['password']
         conn = sqlite3.connect('instance/lyric.db')
         cursor = conn.cursor()
-        cursor.execute("SELECT * FROM admins WHERE username = ? AND password = ?", (username, password))
+        cursor.execute(
+            "SELECT * FROM admins WHERE username = ? AND password = ?",
+            (username, password),
+        )
         admin = cursor.fetchone()
         conn.close()
         if admin:
-            session['admin_logged_in'] = True 
+            session['admin_logged_in'] = True
             return redirect(url_for('admin_dashboard'))
         else:
-            error = 'Invalid Credentials, Try Again' 
+            error = 'Invalid Credentials, Try Again'
     return render_template('admin_login.html', error=error)
 
-@app.route('/admin/dashboard')
-def admin_dashboard (): # Only allow access if the admin successfully logged in
-    if not session.get ('admin_logged_in'):
-        return redirect(url_for('admin_login'))
-    return render_template ('admin_dashboard.html')
 
-@app.route ('/admin/logout')
-def admin_logout (): # Clear the session data to log the admin out
+@app.route('/admin/dashboard')
+def admin_dashboard():  # Only allow access if the admin successfully logged in
+    if not session.get('admin_logged_in'):
+        return redirect(url_for('admin_login'))
+    return render_template('admin_dashboard.html')
+
+
+@app.route('/admin/logout')
+def admin_logout():  # Clear the session data to log the admin out
     session.pop('admin_logged_in', None)
     return redirect(url_for('admin_login'))
 
+
 @app.route('/binder')
-def fan_binder(): # Renders the fan binder page
-    return render_template('fan_binder.html')
-with app.app_context():
-    db.create_all()
-#if __name__=="__main__":
-   # app.run(debug=True) 
+def fan_binder():  # Renders the fan binder page
+    return render_template('fan_binder.html', photocards=SAMPLE_PHOTOCARDS)
+
+
+@app.route('/player', methods=['GET', 'POST'])
+def stream_player():
+    if request.method == 'POST':
+        track_id = int(request.form.get('track_id', 1))
+        for track in SAMPLE_TRACKS:
+            if track['id'] == track_id:
+                track['streams'] += 1
+    return render_template('stream_player.html', tracks=SAMPLE_TRACKS, photocards=SAMPLE_PHOTOCARDS)
+
+
+@app.route('/admin/photocards/<int:card_id>/edit', methods=['GET', 'POST'])
+def edit_photocard(card_id):
+    if not session.get('admin_logged_in'):
+        return redirect(url_for('admin_login'))
+
+    card = next((c for c in SAMPLE_PHOTOCARDS if c['id'] == card_id), SAMPLE_PHOTOCARDS[0])
+
+    if request.method == 'POST':
+        card['artist_name'] = request.form.get('artist_name', card['artist_name'])
+        card['title'] = request.form.get('title', card['title'])
+        card['required_streams'] = int(request.form.get('required_streams', card['required_streams']))
+        card['unlocked'] = card['user_streams'] >= card['required_streams']
+        return redirect(url_for('admin_dashboard'))
+
+    return render_template('edit_photocard.html', card=card)
+
 
 @app.route("/forgot-password", methods=["GET", "POST"])
 def user_forgot_password():
     return render_template("forgot_password.html", role="user")
 
+
 @app.route("/admin/forgot-password", methods=["GET", "POST"])
 def admin_forgot_password():
     return render_template("forgot_password.html", role="admin")
+
 
 @app.route("/register", methods=["GET", "POST"])
 def user_register():
@@ -99,15 +173,18 @@ def user_register():
         return redirect(url_for("home"))
     return render_template("sign_up.html", role="user")
 
+
 @app.route("/admin/register", methods=["GET", "POST"])
 def admin_register():
     if request.method == "POST":
         return redirect(url_for("admin_login"))
     return render_template("sign_up.html", role="admin")
 
+
 @app.route("/main")
 def main_page():
     return render_template("main_page.html")
+
 
 @app.route('/admin/forgot', methods=['GET', 'POST'])
 def admin_forgot():
@@ -120,7 +197,10 @@ def admin_forgot():
         if recovery_code == 'LYRIC2026':
             conn = sqlite3.connect('instance/lyric.db')
             cursor = conn.cursor()
-            cursor.execute("UPDATE admins SET password = ? WHERE username = ?", (new_password, username))
+            cursor.execute(
+                "UPDATE admins SET password = ? WHERE username = ?",
+                (new_password, username),
+            )
             conn.commit()
             updated = cursor.rowcount
             conn.close()
@@ -132,6 +212,9 @@ def admin_forgot():
             error = 'Invalid recovery code.'
     return render_template('admin_forgot.html', message=message, error=error)
 
+
+with app.app_context():
+    db.create_all()
+
 if __name__ == '__main__':
     app.run(debug=True)
-
