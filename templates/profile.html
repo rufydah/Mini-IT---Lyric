@@ -12,36 +12,7 @@
     <div class="page-wrapper">
         <h1 class="brand-title">LYRIC</h1>
         <div class="login-card">
-            <div class="profile-name-box">
-                 <h2 class="card-heading">{{ username }} </h2>
-            </div>
-            <div class="profile-info-box">
-            <p><strong>Favourite K-pop Group:</strong> {{ profile_user.fav_kpop_group or "Not set yet" }}</p>
-            <p><strong>Bias:</strong> {{ profile_user.bias or "Not set yet" }}</p>
-            <p><strong>Bio:</strong> {{ profile_user.bio or "Not set yet" }}</p>
-            </div>
-            <!--only the owner see this-->
-            {% if current_user and profile_user and current_user.id == profile_user.id %}
-                <a href="{{ url_for('profile.edit_profile') }}" class="sign-in-btn">Edit Profile</a>
-                <!--New button: go to my Bias Playlist Recommendation -->
-                <a href="{{ url_for('recommendation.bias_recommendations') }}" class="sign-in-button">
-                    Bias Recommendation
-                </a>
-            {% endif %}
-            <!--My own feature, fans with same group and bias-->
-            {% if  same_bias_fans %}
-                <h3>Fans with the same bias</h3>
-                <ul>
-                    {% for fan in same_bias_fans %}
-                        <li>
-                            <a href="{{ url_for('profile.view_profile', username=fan.username) }}">
-                                {{ fan.username }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-            <div class="profile-info-box">
+            <h2 class="card-heading">{{ username }} </h2>
             <p><strong>Birthday:</strong> {{ birthday }}</p>
             <p><strong>Collections</strong></p>
             <a href="/binder" class="sign-in-btn">Photocards</a>

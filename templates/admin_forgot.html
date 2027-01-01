@@ -1,5 +1,3 @@
-<!--Rufys page-->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,16 +8,16 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="admin-page">
-    <div class="page-wrapper">
+    <div class="page-wrapperb">
         <!-- Brand Title styling matching your admin theme -->
         <h1 class="brand-title">LYRIC</h1>
-
+        
         <div class="login-card">
             <h2 class="card-heading">Reset Admin Password</h2>
-
+            
             <!-- Form sends data to your /admin/forgot route in app.py -->
             <form method="POST" action="/admin/forgot" class="login-form">
-
+                
                 <div class="input-group">
                     <input type="text" id="username" name="username" placeholder="Admin Username" required>
                 </div>

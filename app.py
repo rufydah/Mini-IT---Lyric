@@ -1,7 +1,7 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 from user_auth import auth_bp
 from profile import profile_bp
-from models import db
+from models import db, User
 from recommendation import recommendation_bp
 app = Flask(__name__)
 app.secret_key = 'lyric_secret_key' #needed for admin login sess
@@ -36,7 +36,16 @@ def home():  # Renders and displays our main homepage (user_login.html)
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        return redirect(url_for('main_page'))
+        username = request.form.get('username')
+        password = request.form.get('password')
+        user = User.query.filter_by(username=username).first()
+        if user and user.check_password(password):
+            session['user_id'] = user.id
+            flash('Login success!')
+            return redirect(url_for('main_page'))
+        else:
+            flash('Invalid username or password')
+            return redirect(url_for('login'))
     return render_template('user_login.html')
 
 @app.route('/admin/login', methods=['GET', 'POST'])
@@ -73,8 +82,8 @@ def fan_binder(): # Renders the fan binder page
     return render_template('fan_binder.html')
 with app.app_context():
     db.create_all()
-if __name__=="__main__":
-    app.run(debug=True)
+#if __name__=="__main__":
+   # app.run(debug=True) 
 
 @app.route("/forgot-password", methods=["GET", "POST"])
 def user_forgot_password():
