@@ -1,22 +1,18 @@
-<!--Rufys page-->
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <meta charset="UTF-8">
-    <title>Admin Dashboard - Lyric (리릭)</title>
-</head>
-<body>
-    <h1>Lyric Admin Dashboard</h1>
-    <p>Welcome admin, you will manage K-pop Albums, Tracks, Photocards</p>
-
-    <ul>
-        <li><a href="#">Manage Albums and Tracks</a></li>
-        <li><a href="#">Manage Photocards</a></li>
-    </ul>
-
-    <br>
-    <a href="/admin/logout">Logout</a>
-</body>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <meta charset="UTF-8">
+        <title>Admin Dashboard - Lyric (리릭)</title>
+    </head>
+    <body>
+        <h1>Lyric Admin Dashboard</h1>
+        <p>Welcome admin, you will manage K-pop Albums, Tracks, Photocards</p>
+        <ul></ul>
+            <li><a href="#">Manage Albums and Tracks</a></li>
+            <li>Manage Photocards</li>
+        </ul>
+        <br>
+        <a href="/admin/logout">Logout</a>
+    </body>
 </html>

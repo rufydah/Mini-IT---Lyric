@@ -1,7 +1,4 @@
-<!--Rufys page-->
-<!--MOOK page-->
-
-<!DOCTYPE html>
+<!DOCTYPE <html>
 <html lang="en">
 <head>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -9,58 +6,31 @@
     <title>Login | Lyric (리릭)</title>
 </head>
 <body>
+    <!--Heading for login page-->
     <h2>Login to Lyric</h2>
-
+    <!--Show flash message-->
     {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for msg in messages %}
-                <p style="color:red">{{ msg }}</p>
-            {% endfor %}
+       {% if messages %}
+          {% for msg in messages %}
+             <p style="color:red">{{ msg }}</p>
+          {% endfor %}
         {% endif %}
     {% endwith %}
-
-    <form method="POST" action="{{ url_for('auth.user_login') }}" id="login-form">
-        <label for="loginEmail">Email:</label>
-        <input type="email" id="loginEmail" name="email" required><br>
-
-        <label for="loginPassword">Password:</label>
-        <input type="password" id="loginPassword" name="password" required><br>
-
+    <!--Add action to blueprint login route-->
+    <!--Form, POST sned username & password to backend-->
+    <form method="POST" action="{{ url_for('auth.user_login')}}">
+        <!--Use email to login -->
+        Email: <input type="email" name="email" required><br>
+        <!--required:cannnot be empty -->
+        Password: <input type="password" name="password" required>
+        <br>
+        <!--Hide password input -->
         <button type="submit">Sign In</button>
     </form>
-
-    <p>New fan? <a href="{{ url_for('auth.user_register') }}">Register here</a></p>
-    <p><a href="{{ url_for('auth.user_forgot_password') }}">Forgot Password?</a></p>
-    <p><a href="{{ url_for('auth.index') }}">Back to Home</a></p>
-
-    <script>
-        const loginForm = document.getElementById("login-form");
-        const emailInput = document.getElementById("loginEmail");
-        const pwInput = document.getElementById("loginPassword");
-
-        loginForm.addEventListener("submit", function(e) {
-            const emailVal = emailInput.value.trim();
-            const pwVal = pwInput.value.trim();
-
-            emailInput.value = emailVal;
-            pwInput.value = pwVal;
-
-            if (emailVal === "") {
-                alert("Please fill in your email!");
-                e.preventDefault();
-                return;
-            }
-            if (!emailVal.includes("@")) {
-                alert("Please enter a valid email address!");
-                e.preventDefault();
-                return;
-            }
-            if (pwVal === "") {
-                alert("Please fill in your password!");
-                e.preventDefault();
-                return;
-            }
-        });
-    </script>
+    <!--Remove hard coded link -->
+    <p>New fan?<a href="{{ url_for('auth.user_register')}}">Register here</a></p>
+    <!--Link to blueprint index -->
+    <p><a href="{{ url_for('auth.index')}}">Back to Home</a></p>
+    
 </body>
 </html>
