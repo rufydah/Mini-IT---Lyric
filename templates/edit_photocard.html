@@ -4,59 +4,57 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Photocard - Lyric Admin</title>
+    <title>Edit Photocard - Lyric (리릭)</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="binder-body">
-    <header class="binder-navbar">
-        <div class="brand-title">Lyric (리릭) — Edit Photocard</div>
-        <nav class="binder-nav-links">
-            <a href="/admin/dashboard">Back to Dashboard</a>
-            <a href="/binder">Fan Binder</a>
-            <a href="/logout">Logout</a>
-        </nav>
-    </header>
+<body>
+    <h1>Edit Photocard</h1>
 
-    <main class="binder-wrapper">
-        <div class="binder-board">
-            <form method="POST" style="width: 100%; max-width: 480px;">
-                <h2>Edit Photocard & Stream Goal</h2>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <p>{{ msg }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 
-                <div style="margin-bottom: 14px;">
-                    <label for="artist_name"><strong>Artist Name</strong></label><br>
-                    <input type="text" id="artist_name" name="artist_name"
-                           value="{{ card.artist_name if card else '' }}" required
-                           style="width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #a692bf;">
-                </div>
-
-                <div style="margin-bottom: 14px;">
-                    <label for="track_name"><strong>Target Track Name</strong></label><br>
-                    <input type="text" id="track_name" name="track_name"
-                           value="{{ card.track_name if card else '' }}" required
-                           style="width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #a692bf;">
-                </div>
-
-                <div style="margin-bottom: 14px;">
-                    <label for="required_streams"><strong>Streams Needed to Unlock</strong></label><br>
-                    <input type="number" id="required_streams" name="required_streams" min="1"
-                           value="{{ card.required_streams if card else 5 }}" required
-                           style="width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #a692bf;">
-                </div>
-
-                <div style="margin-bottom: 18px;">
-                    <label for="image"><strong>Image Filename (in static/images/)</strong></label><br>
-                    <input type="text" id="image" name="image"
-                           value="{{ card.image if card else '' }}"
-                           style="width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #a692bf;">
-                </div>
-
-                <button type="submit"
-                        style="background-color: #8f7ba8; color: white; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer;">
-                    Save Changes
-                </button>
-            </form>
+    <form method="POST" enctype="multipart/form-data">
+        <div>
+            <label for="artist_name">Artist Name:</label>
+            <input type="text" id="artist_name" name="artist_name" value="{{ card.artist_name }}" required>
         </div>
-    </main>
+        <br>
+        <div>
+            <label for="title">Card Title:</label>
+            <input type="text" id="title" name="title" value="{{ card.title }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="required_streams">Required Streams:</label>
+            <input type="number" id="required_streams" name="required_streams" min="1" value="{{ card.required_streams }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="image_select">Choose Image from static/images:</label>
+            <select id="image_select" name="image_select">
+                <option value="">-- Keep current ({{ card.image }}) --</option>
+                {% for img in images %}
+                    <option value="{{ img }}" {% if card.image == img %}selected{% endif %}>{{ img }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <br>
+        <div>
+            <label for="image_file">Or Upload New Photo:</label>
+            <input type="file" id="image_file" name="image_file" accept="image/*">
+        </div>
+        <br>
+        <button type="submit">Save Photocard</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    |
+    <a href="{{ url_for('fan_binder') }}">View Fan Binder</a>
 </body>
 </html>

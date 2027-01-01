@@ -1,6 +1,9 @@
+#Rufy's Page#
+
 import os
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session, flash
+from werkzeug.utils import secure_filename
 from user_auth import auth_bp
 from profile import profile_bp
 from models import db, User
@@ -20,32 +23,48 @@ app.register_blueprint(recommendation_bp)
 
 ADMIN_USERNAME = 'admin'
 ADMIN_PASSWORD = "password123"
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 
 SAMPLE_PHOTOCARDS = [
     {
         "id": 1,
-        "artist_name": "NewJeans",
-        "title": "Super Shy PC",
+        "artist_name": "BTS",
+        "title": "Arirang PC",
         "image": "sample1.jpg",
-        "required_streams": 3,
-        "user_streams": 3,
-        "unlocked": True,
+        "required_streams": 10,
+        "user_streams": 0,
+        "unlocked": False,
     },
     {
         "id": 2,
-        "artist_name": "LE SSERAFIM",
-        "title": "Smart PC",
+        "artist_name": "Blackpink",
+        "title": "Venom PC",
         "image": "sample2.jpg",
-        "required_streams": 5,
-        "user_streams": 2,
+        "required_streams": 10,
+        "user_streams": 0,
         "unlocked": False,
     },
 ]
 
 SAMPLE_TRACKS = [
-    {"id": 1, "title": "Super Shy", "artist": "NewJeans", "streams": 3},
-    {"id": 2, "title": "Smart", "artist": "LE SSERAFIM", "streams": 2},
+    {"id": 1, "title": "Arirang", "artist": "BTS", "streams": 0},
+    {"id": 2, "title": "Venom", "artist": "Blackpink", "streams": 0},
 ]
+
+
+def get_binder_images():
+    images_dir = os.path.join(app.static_folder, "images")
+    os.makedirs(images_dir, exist_ok=True)
+    return sorted(
+        f for f in os.listdir(images_dir)
+        if os.path.isfile(os.path.join(images_dir, f))
+        and "." in f and f.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+    )
+
+
+def sync_photocard_unlocks():
+    for card in SAMPLE_PHOTOCARDS:
+        card["unlocked"] = card["user_streams"] >= card["required_streams"]
 
 
 def init_admin_db():
@@ -130,31 +149,57 @@ def fan_binder():  # Renders the fan binder page
     return render_template('fan_binder.html', photocards=SAMPLE_PHOTOCARDS)
 
 
-@app.route('/player', methods=['GET', 'POST'])
+@app.route("/player", methods=["GET", "POST"])
 def stream_player():
-    if request.method == 'POST':
-        track_id = int(request.form.get('track_id', 1))
+    if request.method == "POST":
+        track_id = int(request.form.get("track_id", 1))
         for track in SAMPLE_TRACKS:
-            if track['id'] == track_id:
-                track['streams'] += 1
-    return render_template('stream_player.html', tracks=SAMPLE_TRACKS, photocards=SAMPLE_PHOTOCARDS)
+            if track["id"] == track_id:
+                track["streams"] += 1
+                for card in SAMPLE_PHOTOCARDS:
+                    if card["artist_name"].lower() == track["artist"].lower():
+                        card["user_streams"] += 1
+        sync_photocard_unlocks()
+
+    return render_template(
+        "stream_player.html",
+        tracks=SAMPLE_TRACKS,
+        photocards=SAMPLE_PHOTOCARDS,
+    )
 
 
-@app.route('/admin/photocards/<int:card_id>/edit', methods=['GET', 'POST'])
+@app.route("/admin/photocards/<int:card_id>/edit", methods=["GET", "POST"])
 def edit_photocard(card_id):
-    if not session.get('admin_logged_in'):
-        return redirect(url_for('admin_login'))
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
 
-    card = next((c for c in SAMPLE_PHOTOCARDS if c['id'] == card_id), SAMPLE_PHOTOCARDS[0])
+    card = next((c for c in SAMPLE_PHOTOCARDS if c["id"] == card_id), SAMPLE_PHOTOCARDS[0])
+    images = get_binder_images()
 
-    if request.method == 'POST':
-        card['artist_name'] = request.form.get('artist_name', card['artist_name'])
-        card['title'] = request.form.get('title', card['title'])
-        card['required_streams'] = int(request.form.get('required_streams', card['required_streams']))
-        card['unlocked'] = card['user_streams'] >= card['required_streams']
-        return redirect(url_for('admin_dashboard'))
+    if request.method == "POST":
+        card["artist_name"] = request.form.get("artist_name", card["artist_name"]).strip() or card["artist_name"]
+        card["title"] = request.form.get("title", card["title"]).strip() or card["title"]
+        card["required_streams"] = int(request.form.get("required_streams", card["required_streams"]))
 
-    return render_template('edit_photocard.html', card=card)
+        uploaded = request.files.get("image_file")
+        selected_image = request.form.get("image_select", "").strip()
+
+        if uploaded and uploaded.filename:
+            ext = uploaded.filename.rsplit(".", 1)[1].lower() if "." in uploaded.filename else ""
+            if ext in ALLOWED_EXTENSIONS:
+                filename = secure_filename(uploaded.filename)
+                images_dir = os.path.join(app.static_folder, "images")
+                os.makedirs(images_dir, exist_ok=True)
+                uploaded.save(os.path.join(images_dir, filename))
+                card["image"] = filename
+        elif selected_image:
+            card["image"] = selected_image
+
+        card["unlocked"] = card["user_streams"] >= card["required_streams"]
+        flash("Photocard updated!")
+        return redirect(url_for("admin_dashboard"))
+
+    return render_template("edit_photocard.html", card=card, images=images)
 
 
 @app.route("/forgot-password", methods=["GET", "POST"])
