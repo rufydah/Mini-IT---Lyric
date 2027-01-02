@@ -1,18 +1,110 @@
+<!-- Rufy's page-->
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <meta charset="UTF-8">
         <title>Admin Dashboard - Lyric (리릭)</title>
+        <style>
+            body.admin-dash-body {
+                margin: 0;
+                min-height: 100vh;
+                background: linear-gradient(135deg, #f4bfd4, #b89fd9, #8fb3e8);
+                font-family: Arial, sans-serif;
+                color: #3d2c3e;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            .admin-dash-card {
+                width: 100%;
+                max-width: 540px;
+                background: rgba(255, 255, 255, 0.72);
+                backdrop-filter: blur(12px);
+                border: 1.5px solid rgba(255, 255, 255, 0.85);
+                border-radius: 26px;
+                padding: 36px 40px;
+                box-sizing: border-box;
+                box-shadow: 0 14px 35px rgba(74, 66, 77, 0.14);
+            }
+
+            .admin-dash-card h1 {
+                margin: 0 0 8px;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-weight: 400;
+                letter-spacing: 0.08em;
+                color: #5a4b5c;
+            }
+
+            .admin-dash-subtitle {
+                margin: 0 0 24px;
+                color: #5c5060;
+                font-size: 0.95rem;
+            }
+
+            .admin-dash-list {
+                list-style: none;
+                padding: 0;
+                margin: 0 0 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .admin-dash-list a {
+                display: block;
+                text-decoration: none;
+                background: rgba(255, 255, 255, 0.85);
+                border: 1.5px solid #c9bccd;
+                border-radius: 14px;
+                padding: 12px 16px;
+                font-weight: 600;
+                color: #4a424d;
+                transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+            }
+
+            .admin-dash-list a:hover {
+                background-color: #6e5c68;
+                border-color: #6e5c68;
+                color: #ffffff;
+                transform: translateY(-2px);
+            }
+
+            .admin-logout-link {
+                display: inline-block;
+                text-decoration: none;
+                background-color: rgba(255, 255, 255, 0.85);
+                border: 1.5px solid #c9bccd;
+                color: #5c5060;
+                font-weight: 600;
+                padding: 8px 18px;
+                border-radius: 999px;
+                transition: background-color 0.2s ease, color 0.2s ease;
+            }
+
+            .admin-logout-link:hover {
+                background-color: #6e5c68;
+                border-color: #6e5c68;
+                color: #ffffff;
+            }
+        </style>
     </head>
-    <body>
-        <h1>Lyric Admin Dashboard</h1>
-        <p>Welcome admin, you will manage K-pop Albums, Tracks, Photocards</p>
-        <ul></ul>
-            <li><a href="#">Manage Albums and Tracks</a></li>
-            <li>Manage Photocards</li>
-        </ul>
-        <br>
-        <a href="/admin/logout">Logout</a>
+    <body class="admin-dash-body">
+        <div class="admin-dash-card">
+            <h1>Lyric Admin Dashboard</h1>
+            <p class="admin-dash-subtitle">Welcome admin, you will manage K-pop Albums, Tracks, Photocards</p>
+            <ul class="admin-dash-list">
+                <li><a href="{{ url_for('stream_player') }}">Manage Albums and Tracks (Stream Player)</a></li>
+                <li><a href="{{ url_for('edit_photocard', card_id=1) }}">Edit Photocard #1</a></li>
+                <li><a href="{{ url_for('edit_photocard', card_id=2) }}">Edit Photocard #2</a></li>
+                <li><a href="{{ url_for('fan_binder') }}">View Fan Binder</a></li>
+            </ul>
+            <a href="{{ url_for('admin_logout') }}" class="admin-logout-link">Logout</a>
+        </div>
     </body>
 </html>
