@@ -1,0 +1,70 @@
+<!--basic stuff-->
+<!DOCTYPE html> <!--tells browser this is a html file-->
+<html lang="en"> <!--start the html page and sets the language to english-->
+<head> <!--holds all the setup info of the page, tells the browsall the stuff that runs behind the scenes-->
+    <meta charset="UTF-8"> <!--allows special characters and symbols to display properly-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--is used to make the page scale (open) nicely on all screen sizes -->
+    <title>User Sign In - Lyric</title> <!--text shown in the browser tab-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}"> <!--links the css file to this page aka user log in html-->
+</head>
+
+
+<body class="main-body">
+  <div class="app-shell">
+    <aside class="main-sidebar">
+      <nav class="sidebar-nav">
+        <a href="/main" class="sidebar-link">Home</a>
+        <a href="/binder" class="sidebar-link">Binder</a>
+        <a href="/profile" class="sidebar-link">Profile</a>
+      </nav>
+
+      <div class="sidebar-section-label">GROUPS</div>
+      <ul class="sidebar-groups">
+        <li><a href="/group/BTS" class="sidebar-link {% if group_code == 'BTS' %}active{% endif %}"><span class="group-badge badge-bts">BTS</span>BTS</a></li>
+        <li><a href="/group/BP" class="sidebar-link {% if group_code == 'BP' %}active{% endif %}"><span class="group-badge badge-bp">BP</span>BLACKPINK</a></li>
+        <li><a href="/group/TXT" class="sidebar-link {% if group_code == 'TXT' %}active{% endif %}"><span class="group-badge badge-txt">TXT</span>TXT</a></li>
+        <li><a href="/group/BM" class="sidebar-link {% if group_code == 'BM' %}active{% endif %}"><span class="group-badge badge-bm">BM</span>BABYMONSTER</a></li>
+      </ul>
+    </aside>
+
+    <div class="main-content-area">
+      <header class="main-topbar">
+        <a href="/main" class="mini-icon-btn" title="Back">←</a>
+        <h1 class="brand-title main-brand-title">LYRIC</h1>
+        <a href="/profile" class="avatar-chip" title="Profile">♡</a>
+      </header>
+
+      <main class="main-workspace catalog-workspace">
+        <section class="catalog-hero">
+          <div class="catalog-cover-wrap">
+            <img
+              class="catalog-cover-img"
+              src="{{ group_image or url_for('static', filename='default-group.png') }}"
+              alt="{{ group_name or 'Group' }} cover"
+            />
+          </div>
+
+          <h2 class="catalog-group-name">{{ group_name or 'BTS' }}</h2>
+
+          <p class="catalog-description">
+            {{ group_description or '7-member Korean group. Add debut year and highlights here.' }}
+          </p>
+
+          <div class="catalog-meta-row">
+            <span class="catalog-pill">{{ member_summary or 'Members' }}</span>
+            <span class="catalog-pill">{{ debut_label or 'Debut' }}</span>
+            <span class="catalog-pill">{{ highlight_label or 'Awards / Notes' }}</span>
+          </div>
+        </section>
+
+        <section class="catalog-songs-panel">
+          <h3 class="section-heading">SONGS</h3>
+          <div class="catalog-empty-songs">
+            No songs added yet.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

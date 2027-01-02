@@ -13,7 +13,7 @@ def my_profile():
     if not profile_user:
         flash("User not found.")
         return redirect(url_for("auth.user_login"))
-    return render_template("profile.html", username=profile_user.username, profile_user=profile_user, current_user=profile_user)
+    return render_template("user_profile.html", username=profile_user.username, profile_user=profile_user, current_user=profile_user)
 
 @profile_bp.route("/profile/edit", methods=["GET", "POST"])
 def edit_profile():

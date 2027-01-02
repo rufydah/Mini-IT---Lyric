@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - LYRIC</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="main-body">
+  <div class="app-shell">
+    <aside class="main-sidebar">
+      <nav class="sidebae-nav">
+        <a href="/main" class="sidebar-link">Home</a>
+        <a href="/binder" class="sidebar-link">Binder</a>
+        <a href="/profile" class="sidebar-link active">Profile</a>
+      </nav>
+
+      <div class="sidebar-section-label">GROUPS</div>
+      <ul class="sidebar-groups">
+        <li><a href="/main?group=BTS" class="sidebar-link"><span class="group-badge badge-bts">BTS</span>BTS</a></li>
+        <li><a href="/main?group=BP" class="sidebar-link"><span class="group-badge badge-bp">BP</span>BLACKPINK</a></li>
+        <li><a href="/main?group=TXT" class="sidebar-link"><span class="group-badge badge-txt">TXT</span>TXT</a></li>
+        <li><a href="/main?group=BM" class="sidebar-link"><span class="group-badge badge-bm">BM</span>BABYMONSTER</a></li>
+      </ul>
+    </aside>
+
+    <div class="main-content-area">
+      <header class="main-topbar">
+        <span></span>
+        <h1 class="brand-title main-brand-title">LYRIC</h1>
+        <a href="/profile" class="avatar-chip" title="Profile">♡</a>
+      </header>
+
+      <main class="main-workspace profile-workspace">
+        <section class="login-card profile-box">
+          <h2 class="card-heading">My Profile</h2>
+
+          <form class="login-form" action="/profile" method="POST" enctype="multipart/form-data">
+            <div class="profile-avatar-wrap">
+              <img
+                id="avatarPreview"
+                class="profile-avatar-img"
+                src="{{ avatar_url or url_for('static', filename='default-avatar.png') }}"
+                alt="Profile picture"
+              />
+              <label for="avatarInput" class="sign-in-btn profile-upload-btn">Upload / Change Picture</label>
+              <input id="avatarInput" name="avatar" type="file" accept="image/*" hidden />
+            </div>
+
+            <div class="input-group">
+              <span class="profile-label">Username</span>
+              <div class="profile-readonly">{{ username or 'username' }}</div>
+            </div>
+
+            <div class="input-group">
+              <span class="profile-label">Email</span>
+              <div class="profile-readonly">{{ email or 'user@example.com' }}</div>
+            </div>
+
+            <div class="input-group">
+              <label class="profile-label" for="birthday">Birthday</label>
+              <input
+                id="birthday"
+                name="birthday"
+                type="text"
+                value="{{ birthday or '' }}"
+                placeholder="e.g. 14 September 2005"
+                pattern="^(0?[1-9]|[12][0-9]|3[01])\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}$"
+                title="Use Day Month Year format, e.g. 14 September 2005"
+              />
+              <span class="profile-hint">Format: Day Month Year</span>
+            </div>
+
+            <div class="input-group">
+              <label class="profile-label" for="favorite_group">Favorite Group</label>
+              <select id="favorite_group" name="favorite_group">
+                <option value="" disabled {% if not favorite_group %}selected{% endif %}>Select group</option>
+                <option value="BTS" {% if favorite_group == 'BTS' %}selected{% endif %}>BTS</option>
+                <option value="BP" {% if favorite_group == 'BP' %}selected{% endif %}>BP</option>
+                <option value="TXT" {% if favorite_group == 'TXT' %}selected{% endif %}>TXT</option>
+                <option value="BM" {% if favorite_group == 'BM' %}selected{% endif %}>BM</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="profile-label" for="ultimate_bias">
+                Ultimate Bias <span class="profile-optional">(optional)</span>
+              </label>
+              <select id="ultimate_bias" name="ultimate_bias">
+                <option value="">None</option>
+                <optgroup label="BABYMONSTER">
+                  <option value="Ruka" {% if ultimate_bias == 'Ruka' %}selected{% endif %}>Ruka</option>
+                  <option value="Pharita" {% if ultimate_bias == 'Pharita' %}selected{% endif %}>Pharita</option>
+                  <option value="Asa" {% if ultimate_bias == 'Asa' %}selected{% endif %}>Asa</option>
+                  <option value="Ahyeon" {% if ultimate_bias == 'Ahyeon' %}selected{% endif %}>Ahyeon</option>
+                  <option value="Rami" {% if ultimate_bias == 'Rami' %}selected{% endif %}>Rami</option>
+                  <option value="Rora" {% if ultimate_bias == 'Rora' %}selected{% endif %}>Rora</option>
+                  <option value="Chiquita" {% if ultimate_bias == 'Chiquita' %}selected{% endif %}>Chiquita</option>
+                </optgroup>
+                <optgroup label="TXT">
+                  <option value="Soobin" {% if ultimate_bias == 'Soobin' %}selected{% endif %}>Soobin</option>
+                  <option value="Yeonjun" {% if ultimate_bias == 'Yeonjun' %}selected{% endif %}>Yeonjun</option>
+                  <option value="Beomgyu" {% if ultimate_bias == 'Beomgyu' %}selected{% endif %}>Beomgyu</option>
+                  <option value="Taehyun" {% if ultimate_bias == 'Taehyun' %}selected{% endif %}>Taehyun</option>
+                  <option value="Hueningkai" {% if ultimate_bias == 'Hueningkai' %}selected{% endif %}>Hueningkai</option>
+                </optgroup>
+                <optgroup label="ENHYPEN">
+                  <option value="Jungwon" {% if ultimate_bias == 'Jungwon' %}selected{% endif %}>Jungwon</option>
+                  <option value="Jay" {% if ultimate_bias == 'Jay' %}selected{% endif %}>Jay</option>
+                  <option value="Jake" {% if ultimate_bias == 'Jake' %}selected{% endif %}>Jake</option>
+                  <option value="Sunghoon" {% if ultimate_bias == 'Sunghoon' %}selected{% endif %}>Sunghoon</option>
+                  <option value="Sunoo" {% if ultimate_bias == 'Sunoo' %}selected{% endif %}>Sunoo</option>
+                  <option value="Ni-ki" {% if ultimate_bias == 'Ni-ki' %}selected{% endif %}>Ni-ki</option>
+                  <option value="Heeseung" {% if ultimate_bias == 'Heeseung' %}selected{% endif %}>Heeseung</option>
+                </optgroup>
+                <optgroup label="BTS">
+                  <option value="RM" {% if ultimate_bias == 'RM' %}selected{% endif %}>RM</option>
+                  <option value="Jin" {% if ultimate_bias == 'Jin' %}selected{% endif %}>Jin</option>
+                  <option value="Suga" {% if ultimate_bias == 'Suga' %}selected{% endif %}>Suga</option>
+                  <option value="j-hope" {% if ultimate_bias == 'j-hope' %}selected{% endif %}>j-hope</option>
+                  <option value="Jimin" {% if ultimate_bias == 'Jimin' %}selected{% endif %}>Jimin</option>
+                  <option value="V" {% if ultimate_bias == 'V' %}selected{% endif %}>V</option>
+                  <option value="Jungkook" {% if ultimate_bias == 'Jungkook' %}selected{% endif %}>Jungkook</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="profile-label" for="favorite_song">Favorite Song</label>
+              <select id="favorite_song" name="favorite_song">
+                <option value="">No songs yet</option>
+              </select>
+            </div>
+
+            <div class="profile-actions">
+              <button type="submit" class="sign-in-btn">Save Changes</button>
+              <a href="/logout" class="profile-logout-btn">Log Out</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarPreview = document.getElementById("avatarPreview");
+
+    avatarInput.addEventListener("change", () => {
+      const file = avatarInput.files && avatarInput.files[0];
+      if (!file) return;
+      avatarPreview.src = URL.createObjectURL(file);
+    });
+  </script>
+</body>
+</html>

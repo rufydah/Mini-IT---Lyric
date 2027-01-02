@@ -1050,3 +1050,195 @@ sidebar-group-link {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+
+
+
+/*profile page*/
+/* Profile page */
+.profile-workspace {
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-box {
+    max-width: 460px !important;
+    padding: 30px 28px;
+}
+
+.profile-avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.profile-avatar-img {
+    width: 104px;
+    height: 104px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    background: rgba(245, 239, 230, 0.85);
+    box-shadow: 0 8px 20px rgba(74, 66, 77, 0.14);
+}
+
+.profile-upload-btn {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 16px;
+    font-size: 0.86rem;
+    display: inline-block;
+}
+
+.profile-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #4a424d;
+    margin-bottom: 6px;
+}
+
+.profile-optional {
+    font-weight: 400;
+    color: #7c7080;
+    font-size: 0.78rem;
+}
+
+.profile-readonly {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(245, 239, 230, 0.75);
+    border-bottom: 1.5px solid #c9bccd;
+    color: #5d5261;
+    font-size: 0.96rem;
+}
+
+.profile-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #6e5c68;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.profile-logout-btn {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(168, 56, 75, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    color: #8a2c3c;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.profile-logout-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+
+
+
+
+
+
+
+/*catalog page for each group*/
+
+/* Group catalog page */
+.catalog-workspace {
+    gap: 20px;
+}
+
+.catalog-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 26px 24px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 12px 28px rgba(74, 66, 77, 0.12);
+}
+
+.catalog-cover-wrap {
+    width: 240px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.92);
+    background: rgba(245, 239, 230, 0.85);
+    box-shadow: 0 10px 24px rgba(61, 48, 56, 0.18);
+}
+
+.catalog-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.catalog-group-name {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: #3d2c3e;
+}
+
+.catalog-description {
+    max-width: 640px;
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: #5d5261;
+}
+
+.catalog-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.catalog-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(245, 239, 230, 0.95);
+    border: 1px solid rgba(90, 75, 92, 0.16);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #4a424d;
+}
+
+.catalog-songs-panel {
+    padding: 22px 24px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 24px rgba(74, 66, 77, 0.08);
+}
+
+.catalog-empty-songs {
+    min-height: 200px;
+    border-radius: 16px;
+    border: 1.5px dashed rgba(90, 75, 92, 0.25);
+    background: rgba(245, 239, 230, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7c7080;
+    font-size: 0.94rem;
+}

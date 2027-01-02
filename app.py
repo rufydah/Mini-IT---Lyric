@@ -260,5 +260,15 @@ def admin_forgot():
 with app.app_context():
     db.create_all()
 
+@app.route('/group/<group_code>')
+def group_catalog(group_code):
+    code = group_code.upper()
+    if code not in {"BTS", "BP", "TXT", "BM"}:
+        code = "BTS"
+    return render_template("group_catalog.html", group_code=code)
+
+
 if __name__ == '__main__':
     app.run(debug=True)
+
+
