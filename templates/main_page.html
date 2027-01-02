@@ -1,34 +1,179 @@
-<!--basic stuff-->
 <!DOCTYPE html> <!--tells browser this is a html file-->
 <html lang="en"> <!--start the html page and sets the language to english-->
-<head> <!--holds all the setup info of the page,tells the browsall the stuff that runs behind the scenes-->
+<head> <!--holds all the setup info of the page, <!--tells the browsall the stuff that runs behind the scenes-->
     <meta charset="UTF-8"> <!--allows special characters and symbols to display properly-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--is used to make the page scale (open) nicely on all screen sizes -->
-    <title> {{ 'admin sign up' if role == 'admin' else 'create account'}} - Lyric</title> <!--text shown in the browser tab-->
+    <meta name="viewpoint" content="width=device-width, initial-scale=1.0"> <!--is used to make the page scale (open) nicely on all screen sizes -->
+    <title>User Sign In - Lyric</title> <!--text shown in the browser tab-->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}"> <!--links the css file to this page aka user log in html-->
 </head>
 
-<body class="lyric-shell-page">
-    <div class="shell-frame">
-        <aside class="left-sidebar" aria-label="Sidebar"></aside>
-        
-        <a href="/settings" class="corner-btn top-left" aria-labels="settings">
-            <span class="gear-icon" aria-hidden="true">&#9881</span>
-        </a>
+<body class="main-body">
+    <div class="app-shell">
 
-        <a href="/profile" class="corner-btn top-right" aria-label="Profile" title="Profile">
-            <span>Profile</span>
-        </a>
+        <!--left sidebar-->
+        <aside class="main-sidebar">
+            <nav class="sidebar-nav" aria-labe="Main navigation">
 
-        <main class="emty-canvas" aria-label="Main workspace"></main>
 
-        <a href="/binder" class="corner-btn bottom-left" aria-label="Photobook and Notebook" title="Photobook & Notebook">
-            <span>Binder &amp; Notes</span>
-        </a>
+                <a href="{{ url_for('profile.my_profile')}}" class="sidebar-link active">
+                    <span class="sidebar-icon" aria-hidden="true">&#9786;</span>
+                    <span>Profile</span>
+                </a>
 
-        <button type="button" class="corner-btn bottom-right" aria-label="More options" title="More options">
-            <span>...</span>
-        </button>
+
+                <a href="#settings" class="sidebar-link">
+                    <span class="sidebar-icon gear-icon" aria-hidden="true">&#9881;</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="{{ url_for('fan_binder')}}" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">&#9635;</span>
+                    <span>Photocards</span>
+                </a>
+
+                 <a href="#notebook" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">&#9998;</span>
+                    <span>Notebook</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-selection-label">MY GROUPS</div>
+            <ul class="sidebar-groups">
+
+
+                <li>
+                    <a href="#group-bts" class="sidebar-group-link">
+                        <span class="group-badge badge-bts">BTS</span>
+                        <span>BTS</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#group-blackpink" class="sidebar-group-link">
+                        <span class="group-badge badge-blackpink">BLACKPINK</span>
+                        <span>BLACKPINK</span>
+                    </a>
+                </li>
+
+                 <li>
+                    <a href="#group-txt" class="sidebar-group-link">
+                        <span class="group-badge badge-txt">TXT</span>
+                        <span>TXT</span>
+                    </a>
+                </li>
+
+                 <li>
+                    <a href="#group-babymonster" class="sidebar-group-link">
+                        <span class="group-badge badge-bm">BABYMONSTER</span>
+                        <span>BABYMONSTER</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!--right column-->
+
+        <div class="main-content-area">
+            <header class="main-topbar">
+                <div class="topbar-spacer"></div>
+                <h1 class="brand-title main-brand-title">LYRIC</h1>
+                <a href="{{ url_for('profile.my_profile') }}" class="avatar-chip" title="Profile">
+                    <span>&#9787;</span>
+                </a>
+            </header>
+
+            <main class="main-workspace">
+                <section class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>Welcome back yn</h2>
+                        <p>soft visualizer during language and socials</p>
+                    </div>
+
+
+                    <div class="now-playing-pill">
+                        <span class="eq-bars" aria-hidden="true">&#9835;</span>
+                        <div class="now-playing-meta">
+                            <span class="now-playing-label">Now Playing</span>
+                            <strong class="now-playing-track">Track Title here</strong>
+                        </div>
+                        <button type="button" class="mini-icon-button" aria-label="Add to Playlist">+</button>
+                        <button type="button" class="mini-icon-button" aria-label="Next Track">&#9197;</button>
+                    </div>
+                </section>
+
+                <!--grid-->
+                <section class="groups-section">
+                    <h3 class="section-heading">Choose your group</h3>
+                    <div class="group-grid">
+
+
+                        <article class="group-card card-bts" id="group-bts">
+                            <div class="group-photo-placeholder">BTS Photo</div>
+                            <h4>BTS</h4>
+                            <a href="#listen-bts" class="listen-btn">Listen Now</a>
+                        </article>
+
+
+                        
+                        <article class="group-card card-bp" id="group-blackpink">
+                            <div class="group-photo-placeholder">BLACKPINK Photo</div>
+                            <h4>BLACKPINK</h4>
+                            <a href="#listen-bp" class="listen-btn">Listen Now</a>
+                        </article>
+
+                        
+                        <article class="group-card card-txt" id="group-txt">
+                            <div class="group-photo-placeholder">TXT Photo</div>
+                            <h4>TXT</h4>
+                            <a href="#listen-txt" class="listen-btn">Listen Now</a>
+                        </article>
+
+
+                        
+                        <article class="group-card card-bm" id="group-bm">
+                            <div class="group-photo-placeholder">BABYMONSTER Photo</div>
+                            <h4>BABYMONSTER</h4>
+                            <a href="#listen-bm" class="listen-btn">Listen Now</a>
+                        </article>
+                    </div>
+                </section>
+
+                <!--history row-->
+
+                <section class="history-section">
+                    <div class="history-header">
+                        <h3 class="section-heading">History</h3>
+                        <a href="#history-all" class="see-all-link">See all</a>
+                    </div>
+
+                    <div class="historu-row">
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                        <div class="history-thumb"><span class=play-circle>&#9654;</span></div>
+                    </div>    
+                </section>
+            </main>
+
+
+            <!--bottom player bar-->
+            <footer class="player-bar">
+                <div class="player-controls">
+                    <button type="button" class="player-btn" aria-label="Previous">&#9198;</button>
+                    <button type="button" class="player-btn player-play" aria-label="Play or Pause">&#9208;</button>
+                    <button type="button" class="player-btn" aria-label="Next">&#9197;</button>
+                    <span class="player-time">0:00</span>
+                    <div class="player-scrubber"><div class="player-scrubber-fill"></div></div>
+                </div>
+
+                <div class="player-right">
+                    <span class="player-time">0:00</span>
+                    <span aria-hidden="true">&#128266;</span>
+                    <span class="gear-icon" aria-hidden="true">&#9881;</span>
+                </div>
+            </footer>
     </div>
 </body>
-

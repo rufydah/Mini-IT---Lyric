@@ -33,20 +33,20 @@ init_admin_db()
 def home():  # Renders and displays our main homepage (user_login.html)
     return render_template ('user_login.html')
 
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        user = User.query.filter_by(username=username).first()
-        if user and user.check_password(password):
-            session['user_id'] = user.id
-            flash('Login success!')
-            return redirect(url_for('main_page'))
-        else:
-            flash('Invalid username or password')
-            return redirect(url_for('login'))
-    return render_template('user_login.html')
+#@app.route('/login', methods=['GET', 'POST'])
+#def login():
+#    if request.method == 'POST':
+#        username = request.form.get('username')
+#        password = request.form.get('password')
+#        user = User.query.filter_by(username=username).first()
+#        if user and user.check_password(password):
+#            session['user_id'] = user.id
+#            flash('Login success!')
+#            return redirect(url_for('main_page'))
+#        else:
+#            flash('Invalid username or password')
+#            return redirect(url_for('login'))
+#    return render_template('user_login.html')
 
 @app.route('/admin/login', methods=['GET', 'POST'])
 def admin_login():
@@ -93,11 +93,11 @@ def user_forgot_password():
 def admin_forgot_password():
     return render_template("forgot_password.html", role="admin")
 
-@app.route("/register", methods=["GET", "POST"])
-def user_register():
-    if request.method == "POST":
-        return redirect(url_for("home"))
-    return render_template("sign_up.html", role="user")
+#@app.route("/register", methods=["GET", "POST"])
+#def user_register():
+#    if request.method == "POST":
+#        return redirect(url_for("home"))
+#    return render_template("sign_up.html", role="user")
 
 @app.route("/admin/register", methods=["GET", "POST"])
 def admin_register():
